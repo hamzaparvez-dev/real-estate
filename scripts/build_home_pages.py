@@ -19,7 +19,7 @@ import seo_meta
 import seo_schema
 
 SITE = 'https://www.prestigeenterprises.in'
-ASSET_VER = 'prestige-home-perf-20261128-v90'
+ASSET_VER = 'prestige-home-perf-20261202-v91'
 BLOG_PHOTO_VERSION = '20261114-blog-insight-photos-2'
 FEATURED_GUIDES = posts_en.FEATURED
 # Homepage cards use the three uploaded blog artworks (1st / 2nd / 3rd blog PNGs).
@@ -913,7 +913,7 @@ def build(l):
     os.makedirs(out_dir, exist_ok=True)
     out = os.path.join(out_dir, 'index.html')
     with open(out, 'w', encoding='utf-8') as f:
-        f.write(page)
+        f.write(C.tag_whatsapp_clicks(page))
     print('wrote', os.path.relpath(out, ROOT), len(page))
 
 

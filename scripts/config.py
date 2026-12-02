@@ -1,4 +1,5 @@
 """Business details used across the whole site. Edit here, then run: python3 scripts/build.py"""
+import re
 
 SITE = 'https://www.prestigeenterprises.in'
 BRAND = 'Prestige Projects'
@@ -38,6 +39,18 @@ def gtm_head():
             "  gtag('js', new Date());\n"
             f"  gtag('config', '{GA_ADS_ID}');\n"
             '</script>\n'
+            '<script>\n'
+            'function gtag_report_conversion(url) {\n'
+            '  var callback = function () {\n'
+            "    if (typeof(url) != 'undefined') { window.location = url; }\n"
+            '  };\n'
+            "  gtag('event', 'conversion', {\n"
+            "      'send_to': 'AW-18591260232/8aqkCMzHxsMdEMi8gKFF',\n"
+            "      'event_callback': callback\n"
+            '  });\n'
+            '  return false;\n'
+            '}\n'
+            '</script>\n'
         )
     if GTM_ID:
         parts.append(
@@ -57,6 +70,18 @@ def gtm_head():
             '</script>\n'
         )
     return ''.join(parts)
+
+
+def tag_whatsapp_clicks(html):
+    """Add the Ads WhatsApp conversion handler to every wa.me link. Existing hrefs stay unchanged."""
+    def repl(m):
+        tag = m.group(0)
+        if 'wa.me' not in tag and 'api.whatsapp.com' not in tag:
+            return tag
+        if 'gtag_report_conversion' in tag:
+            return tag
+        return tag[:-1] + ' onclick="return gtag_report_conversion(this.href)">'
+    return re.sub(r'<a\b[^>]*>', repl, html)
 
 BUILD_DATE = '2026-10-29'
 LANGS = ['en', 'hi', 'mr']
