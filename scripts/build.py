@@ -868,6 +868,35 @@ def build_vercel():
     write('vercel.json', json.dumps(cfg, indent=2) + '\n')
 
 
+def build_go_whatsapp():
+    """Static /go/whatsapp page. Copied verbatim so the Ads tag and wa.me number are not rewritten."""
+    src = os.path.join(HERE, 'go-whatsapp.html')
+    with open(src, 'r', encoding='utf-8') as f:
+        html = f.read()
+    dest = os.path.join(ROOT, 'go', 'whatsapp', 'index.html')
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    with open(dest, 'w', encoding='utf-8') as f:
+        f.write(html)
+    # trailingSlash redirects /go/whatsapp to /go/whatsapp/ before the file is served.
+    # This matcher returns the same HTML with status 200 for the slashless Ads URL.
+    body = json.dumps(html)
+    mw = (
+        "export const config = { matcher: '/go/whatsapp' };\n\n"
+        'export default function middleware() {\n'
+        f'  return new Response({body}, {{\n'
+        '    status: 200,\n'
+        '    headers: {\n'
+        "      'content-type': 'text/html; charset=utf-8',\n"
+        "      'cache-control': 'no-store',\n"
+        '    },\n'
+        '  });\n'
+        '}\n'
+    )
+    with open(os.path.join(ROOT, 'middleware.js'), 'w', encoding='utf-8') as f:
+        f.write(mw)
+    print('wrote go/whatsapp/index.html', len(html))
+
+
 # ------------------------------------------------------------------ main
 
 def main():
@@ -898,6 +927,7 @@ def main():
     build_sitemap()
     build_llms()
     build_vercel()
+    build_go_whatsapp()
     print(f'built {len({a["en"] for a in PAGES})} pages x {len(LANGS)} languages = {len(PAGES)} URLs')
 
 

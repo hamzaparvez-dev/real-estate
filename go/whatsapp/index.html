@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting to WhatsApp…</title>
+  <!-- Google tag (gtag.js) — already added site-wide, keep this for safety if page is static -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18591260232"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'AW-18591260232');
+  </script>
+  <script>
+    var waUrl = "https://wa.me/919689557788?text=Hello%20Prestige%20Projects%2C%20I%20would%20like%20to%20arrange%20a%20site%20visit%20and%20receive%20current%20availability%20in%20Kalyan%20West.";
+    var redirected = false;
+    function goWhatsApp() {
+      if (redirected) return;
+      redirected = true;
+      window.location.href = waUrl;
+    }
+    // Fire Google Ads conversion then redirect
+    try {
+      gtag('event', 'conversion', {
+        'send_to': 'AW-18591260232/8aqkCMzHxsMdEMi8gKFF',
+        'event_callback': goWhatsApp
+      });
+    } catch (e) {
+      goWhatsApp();
+    }
+    // Fallback in case Ads tag is blocked
+    setTimeout(goWhatsApp, 1500);
+  </script>
+  <meta http-equiv="refresh" content="2;url=https://wa.me/919689557788?text=Hello%20Prestige%20Projects%2C%20I%20would%20like%20to%20arrange%20a%20site%20visit%20and%20receive%20current%20availability%20in%20Kalyan%20West.">
+</head>
+<body>
+  <p>Opening WhatsApp… If you are not redirected, <a href="https://wa.me/919689557788?text=Hello%20Prestige%20Projects%2C%20I%20would%20like%20to%20arrange%20a%20site%20visit%20and%20receive%20current%20availability%20in%20Kalyan%20West.">click here</a>.</p>
+</body>
+</html>
