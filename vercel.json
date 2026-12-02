@@ -3,6 +3,12 @@
   "buildCommand": "echo 'Static site: pages are prebuilt and committed'",
   "outputDirectory": ".",
   "trailingSlash": true,
+  "routes": [
+    {
+      "src": "^/go/whatsapp$",
+      "dest": "/go/whatsapp/index.html"
+    }
+  ],
   "redirects": [
     {
       "source": "/en",

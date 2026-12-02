@@ -850,6 +850,11 @@ def build_vercel():
         'buildCommand': "echo 'Static site: pages are prebuilt and committed'",
         'outputDirectory': '.',
         'trailingSlash': True,
+        # trailingSlash would 308 /go/whatsapp before the file is served.
+        # This route is an internal rewrite, so the Ads URL itself returns 200.
+        'routes': [
+            {'src': '^/go/whatsapp$', 'dest': '/go/whatsapp/index.html'},
+        ],
         'redirects': red,
         'headers': [
             {'source': '/(.*)', 'headers': [
@@ -877,23 +882,6 @@ def build_go_whatsapp():
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     with open(dest, 'w', encoding='utf-8') as f:
         f.write(html)
-    # trailingSlash redirects /go/whatsapp to /go/whatsapp/ before the file is served.
-    # This matcher returns the same HTML with status 200 for the slashless Ads URL.
-    body = json.dumps(html)
-    mw = (
-        "export const config = { matcher: '/go/whatsapp' };\n\n"
-        'export default function middleware() {\n'
-        f'  return new Response({body}, {{\n'
-        '    status: 200,\n'
-        '    headers: {\n'
-        "      'content-type': 'text/html; charset=utf-8',\n"
-        "      'cache-control': 'no-store',\n"
-        '    },\n'
-        '  });\n'
-        '}\n'
-    )
-    with open(os.path.join(ROOT, 'middleware.js'), 'w', encoding='utf-8') as f:
-        f.write(mw)
     print('wrote go/whatsapp/index.html', len(html))
 
 
