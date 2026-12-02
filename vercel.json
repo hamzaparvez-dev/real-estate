@@ -6,7 +6,8 @@
   "routes": [
     {
       "src": "^/go/whatsapp$",
-      "dest": "/go/whatsapp/index.html"
+      "dest": "/go/whatsapp/index.html",
+      "important": true
     }
   ],
   "redirects": [

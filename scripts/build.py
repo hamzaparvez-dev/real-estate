@@ -853,7 +853,11 @@ def build_vercel():
         # trailingSlash would 308 /go/whatsapp before the file is served.
         # This route is an internal rewrite, so the Ads URL itself returns 200.
         'routes': [
-            {'src': '^/go/whatsapp$', 'dest': '/go/whatsapp/index.html'},
+            {
+                'src': '^/go/whatsapp$',
+                'dest': '/go/whatsapp/index.html',
+                'important': True,
+            },
         ],
         'redirects': red,
         'headers': [
