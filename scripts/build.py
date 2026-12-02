@@ -849,14 +849,15 @@ def build_vercel():
         'framework': None,
         'buildCommand': "echo 'Static site: pages are prebuilt and committed'",
         'outputDirectory': '.',
-        'trailingSlash': True,
-        # trailingSlash would 308 /go/whatsapp before the file is served.
-        # This route is an internal rewrite, so the Ads URL itself returns 200.
+        # Do not set trailingSlash. Vercel applies it before routes, so /go/whatsapp
+        # could never return 200. The route below keeps the slash redirect for every
+        # other extensionless path and serves this Ads URL directly.
         'routes': [
+            {'src': '^/go/whatsapp$', 'dest': '/go/whatsapp/index.html'},
             {
-                'src': '^/go/whatsapp$',
-                'dest': '/go/whatsapp/index.html',
-                'important': True,
+                'src': '^/((?:[^/]+/)*)([^/.]+)$',
+                'status': 308,
+                'headers': {'Location': '/$1$2/'},
             },
         ],
         'redirects': red,

@@ -2,12 +2,17 @@
   "framework": null,
   "buildCommand": "echo 'Static site: pages are prebuilt and committed'",
   "outputDirectory": ".",
-  "trailingSlash": true,
   "routes": [
     {
       "src": "^/go/whatsapp$",
-      "dest": "/go/whatsapp/index.html",
-      "important": true
+      "dest": "/go/whatsapp/index.html"
+    },
+    {
+      "src": "^/((?:[^/]+/)*)([^/.]+)$",
+      "status": 308,
+      "headers": {
+        "Location": "/$1$2/"
+      }
     }
   ],
   "redirects": [
