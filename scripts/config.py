@@ -21,29 +21,42 @@ MAPS_EMBED = 'https://www.google.com/maps?q=19.262936,73.1425496&z=17&output=emb
 RERA_NO = 'P51700052362'
 META_PIXEL_ID = ''      # Meta (Facebook) Pixel ID for YOUR ad account. The old client's pixel was removed.
 GTM_ID = 'GTM-KH9KRC8Z'  # Google tag / Tag Manager container
+GA_ADS_ID = 'AW-18591260232'  # Google Ads AW id
 SAME_AS = []            # profile URLs, e.g. your Facebook Page and Instagram
 
 
 def gtm_head():
-    """Deferred Google tag — loads after idle so it does not compete with LCP."""
-    if not GTM_ID:
-        return ''
-    return (
-        '<script>\n'
-        'window.dataLayer=window.dataLayer||[];\n'
-        'function gtag(){dataLayer.push(arguments);}\n'
-        "gtag('js',new Date());\n"
-        '(function(){\n'
-        f"var id='{GTM_ID}';\n"
-        'function load(){if(window.__peGtm)return;window.__peGtm=1;'
-        "var s=document.createElement('script');s.async=true;"
-        "s.src='https://www.googletagmanager.com/gtm.js?id='+id;"
-        'document.head.appendChild(s);}\n'
-        "if('requestIdleCallback' in window)requestIdleCallback(load,{timeout:3500});\n"
-        'else window.addEventListener("load",function(){setTimeout(load,1200);});\n'
-        '})();\n'
-        '</script>\n'
-    )
+    """Google tag — deferred GTM + Google Ads AW tag. Place immediately after <head> on every page."""
+    parts = []
+    if GA_ADS_ID:
+        parts.append(
+            '<!-- Google tag (gtag.js) -->\n'
+            f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ADS_ID}"></script>\n'
+            '<script>\n'
+            '  window.dataLayer = window.dataLayer || [];\n'
+            '  function gtag(){dataLayer.push(arguments);}\n'
+            "  gtag('js', new Date());\n"
+            f"  gtag('config', '{GA_ADS_ID}');\n"
+            '</script>\n'
+        )
+    if GTM_ID:
+        parts.append(
+            '<script>\n'
+            'window.dataLayer=window.dataLayer||[];\n'
+            'function gtag(){dataLayer.push(arguments);}\n'
+            "gtag('js',new Date());\n"
+            '(function(){\n'
+            f"var id='{GTM_ID}';\n"
+            'function load(){if(window.__peGtm)return;window.__peGtm=1;'
+            "var s=document.createElement('script');s.async=true;"
+            "s.src='https://www.googletagmanager.com/gtm.js?id='+id;"
+            'document.head.appendChild(s);}\n'
+            "if('requestIdleCallback' in window)requestIdleCallback(load,{timeout:3500});\n"
+            'else window.addEventListener("load",function(){setTimeout(load,1200);});\n'
+            '})();\n'
+            '</script>\n'
+        )
+    return ''.join(parts)
 
 BUILD_DATE = '2026-10-29'
 LANGS = ['en', 'hi', 'mr']
