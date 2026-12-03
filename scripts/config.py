@@ -41,13 +41,21 @@ def gtm_head():
             '</script>\n'
             '<script>\n'
             'function gtag_report_conversion(url) {\n'
-            '  var callback = function () {\n'
+            '  if (window.__peWaConv) return false;\n'
+            '  window.__peWaConv = 1;\n'
+            '  var sent = false;\n'
+            '  function go() {\n'
+            '    if (sent) return;\n'
+            '    sent = true;\n'
             "    if (typeof(url) != 'undefined') { window.location = url; }\n"
-            '  };\n'
-            "  gtag('event', 'conversion', {\n"
-            "      'send_to': 'AW-18591260232/8aqkCMzHxsMdEMi8gKFF',\n"
-            "      'event_callback': callback\n"
-            '  });\n'
+            '  }\n'
+            '  try {\n'
+            "    gtag('event', 'conversion', {\n"
+            "        'send_to': 'AW-18591260232/8aqkCMzHxsMdEMi8gKFF',\n"
+            "        'event_callback': go\n"
+            '    });\n'
+            '  } catch (e) { go(); }\n'
+            '  setTimeout(go, 1000);\n'
             '  return false;\n'
             '}\n'
             '</script>\n'

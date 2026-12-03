@@ -11,13 +11,21 @@
 </script>
 <script>
 function gtag_report_conversion(url) {
-  var callback = function () {
+  if (window.__peWaConv) return false;
+  window.__peWaConv = 1;
+  var sent = false;
+  function go() {
+    if (sent) return;
+    sent = true;
     if (typeof(url) != 'undefined') { window.location = url; }
-  };
-  gtag('event', 'conversion', {
-      'send_to': 'AW-18591260232/8aqkCMzHxsMdEMi8gKFF',
-      'event_callback': callback
-  });
+  }
+  try {
+    gtag('event', 'conversion', {
+        'send_to': 'AW-18591260232/8aqkCMzHxsMdEMi8gKFF',
+        'event_callback': go
+    });
+  } catch (e) { go(); }
+  setTimeout(go, 1000);
   return false;
 }
 </script>
@@ -52,7 +60,7 @@ else window.addEventListener("load",function(){setTimeout(load,1200);});
 <a class="skip" href="#main">Skip to content</a><div id="prog"></div>
 <nav id="nav" class="home-hero-nav" aria-label="Main menu"><button class="nav-ham" id="navHam" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button><a class="nav-logo home-wordmark" href="/" aria-label="Prestige Projects"><img class="home-logo-dark" src="/img/logo-on-dark.webp" width="248" height="83" alt="Prestige Projects" decoding="async" fetchpriority="high"><img class="home-logo-light" src="/img/logo.webp" width="248" height="83" alt="" aria-hidden="true" decoding="async"></a><div class="nav-r nav-r-home-fallback" hidden aria-hidden="true"><div class="lang" role="group" aria-label="Language"><a href="/areas/kalyan/" hreflang="en" lang="en" aria-label="English" aria-current="true">EN</a><a href="/hi/areas/kalyan/" hreflang="hi" lang="hi" aria-label="हिन्दी">हिं</a><a href="/mr/areas/kalyan/" hreflang="mr" lang="mr" aria-label="मराठी">मरा</a></div></div></nav>
 <div class="mnav" id="mnav" hidden aria-hidden="true"></div>
-<main id="main"><section id="home" class="hero hero-video-hero site-video-hero" aria-label="Illustration of Kalyan with a hill fort, towers and a suburban train at sunrise"><video class="hero-video" id="heroVideo" src="/video/Prestige_Sales_Hero_Video_1080p.mp4" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" aria-hidden="true" tabindex="-1"></video><div class="hero-video-shade" aria-hidden="true"></div></section>
+<main id="main"><section id="home" class="hero hero-video-hero site-video-hero" aria-label="Illustration of Kalyan with a hill fort, towers and a suburban train at sunrise"><img class="hero-poster" src="/img/hero-day-800.webp" srcset="/img/hero-day-800.webp 800w, /img/hero-day-1400.webp 1400w" sizes="100vw" width="1600" height="900" alt="" decoding="async"><video class="hero-video" id="heroVideo" data-src="/video/Prestige_Sales_Hero_Video_1080p.mp4" muted loop playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" aria-hidden="true" tabindex="-1"></video><div class="hero-video-shade" aria-hidden="true"></div></section>
 <section class="sec"><div class="in two-col"><div><div class="eye"><span class="eye-line"></span><span class="eye-txt">About Kalyan</span></div><h1 class="dh">Buying and renting in <em>Kalyan</em></h1><div class="prose" style="margin-top:28px"><p>Kalyan is one of the busiest rail junctions on the Central line, where routes to Mumbai, Pune and Nashik meet. That connectivity, plus homes that usually cost less than in Thane or Mumbai, is why so many families and first-time buyers look here first.</p><p>Our office is in Khadakpada, so site visits are quick. We help you check what a brochure won't show: monsoon waterlogging, society paperwork, approach roads and the builder's RERA record.</p></div></div><aside class="facts"><h3>Quick facts</h3><dl><div><dt>District</dt><dd>Thane</dd></div><div><dt>Rail</dt><dd>Kalyan Junction on the Central line, with routes towards Kasara and Karjat</dd></div><div><dt>Roads</dt><dd>Kalyan–Shil Road, Kalyan–Murbad Road, Kalyan–Bhiwandi Road</dd></div><div><dt>Coming up</dt><dd>Metro Line 5 (Thane–Bhiwandi–Kalyan) is under construction; Metro 12 towards Taloja is planned</dd></div></dl></aside></div></section>
 <section class="sec" id="hoods" style="background:#fff"><div class="in"><div class="eye"><span class="eye-line"></span><span class="eye-txt">Neighbourhoods</span></div><h2 class="dh">Kalyan <em>neighbourhoods</em></h2><div class="hoods"><div class="hood"><h3>Khadakpada and Godrej Hill</h3><p>Kalyan West, near the creek and our office. A mix of newer towers and established societies.</p></div><div class="hood"><h3>Adharwadi and Wayle Nagar</h3><p>Dense, well-served Kalyan West neighbourhoods close to the station, schools and markets.</p></div><div class="hood"><h3>Kalyan East</h3><p>Tisgaon, Katemanivali and nearby areas, with local markets and a steady supply of new projects.</p></div><div class="hood"><h3>Titwala and Shahad</h3><p>Stations on either side of Kalyan with lower entry prices and a longer commute.</p></div></div></div></section>
 <section class="sec dark-bg"><div class="in"><div class="eye"><span class="eye-line"></span><span class="eye-txt">Why Kalyan?</span></div><h2 class="dh light">What makes <em>Kalyan</em> attractive</h2><div class="why"><div><h3>Connectivity</h3><p>Fast and slow locals, long-distance trains and the Kalyan–Shil and Murbad roads all start here.</p></div><div><h3>Value</h3><p>Compare a 2 BHK here with the same size in Thane or Mumbai and the saving is usually large.</p></div><div><h3>Pipeline</h3><p>Metro and road projects in the corridor are why buyers and investors are watching Kalyan.</p></div></div></div></section>

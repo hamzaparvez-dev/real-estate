@@ -345,11 +345,17 @@ HERO_VIDEO_HOST = ''
 
 
 def video_hero(label='Prestige Projects residences in Kalyan West'):
-    """Same homepage video hero used on every public page."""
+    """Poster first. The 59MB hero file is attached after idle by site.js, not during first load."""
+    poster = (
+        '<img class="hero-poster" src="/img/hero-day-800.webp" '
+        'srcset="/img/hero-day-800.webp 800w, /img/hero-day-1400.webp 1400w" sizes="100vw" '
+        'width="1600" height="900" alt="" decoding="async">'
+    )
     return (
         f'<main id="main"><section id="home" class="hero hero-video-hero site-video-hero" aria-label="{attr(label)}">'
-        f'<video class="hero-video" id="heroVideo" src="{HERO_VIDEO_BLOB}" autoplay muted loop playsinline webkit-playsinline '
-        'preload="auto" disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" aria-hidden="true" tabindex="-1"></video>'
+        f'{poster}'
+        f'<video class="hero-video" id="heroVideo" data-src="{HERO_VIDEO_BLOB}" muted loop playsinline webkit-playsinline '
+        'preload="none" disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" aria-hidden="true" tabindex="-1"></video>'
         '<div class="hero-video-shade" aria-hidden="true"></div></section>'
     )
 
@@ -575,7 +581,7 @@ def build_prestige_one():
         '<p class="lead">A premium address for families seeking spacious homes, privacy and comfortable living on Godrej Hill, Kalyan.</p>'
         '<dl class="pg-facts"><div><dt>Configurations</dt><dd>3 &amp; 5 BHK (Jodi) only</dd></div><div><dt>Carpet areas</dt><dd>On request</dd></div>'
         '<div><dt>Starting price</dt><dd>Shared on request</dd></div><div><dt>Office</dt><dd>Prestige One, Godrej Hill, Khadakpada</dd></div></dl>'
-        '</div><figure class="pg-overview-image pg-image-full"><img src="/img/Prestige%20One%20Tower%20in%20Daylight.png" loading="lazy" alt="Prestige One tower"><figcaption>Prestige One</figcaption></figure></div></section>'
+        '</div><figure class="pg-overview-image pg-image-full"><img src="/img/prestige-one/tower-day-720.webp" srcset="/img/prestige-one/tower-day-720.webp 720w, /img/prestige-one/tower-day-1011.webp 1011w" sizes="(max-width: 800px) 100vw, 480px" width="720" height="1107" loading="lazy" alt="Prestige One tower"><figcaption>Prestige One</figcaption></figure></div></section>'
     )
     pricing = home_pages.pricing_one(ht).replace(
         '<section class="sec price-section" id="pricing">',
@@ -617,7 +623,7 @@ def build_prestige_one():
           {'@type': 'WebPage', '@id': C.SITE + path + '#webpage', 'name': title, 'url': C.SITE + path, 'description': desc, 'inLanguage': 'en-IN',
            'about': {'@id': seo_schema.ONE_ID}, 'isPartOf': {'@id': C.SITE + '/#website'}, 'publisher': {'@id': C.SITE + '/#agent'}}]
     ld += seo_schema.project_graph()
-    html = head('en', title, desc, seo_alts, '/img/Prestige%20One%20Tower%20in%20Daylight.png', 'Prestige One Kalyan', ld, extra=video_preconnect())
+    html = head('en', title, desc, seo_alts, '/img/og-default.jpg', 'Prestige One Kalyan', ld, extra=video_preconnect())
     write(path.lstrip('/') + 'index.html', html + '<body class="home-video-page has-video-hero">\n' + nav('en', nav_alts) + body + footer(
         'en', nav_alts, contact_href='#contact'))
     PAGES.append(seo_alts)
