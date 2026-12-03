@@ -309,7 +309,7 @@ function render(){
         ? '<div class="lead-contact-line"><span class="phone-number">+91 '+esc(phone)+'</span><button class="copy-phone" type="button" data-copy-phone="'+esc(phone)+'" aria-label="Copy mobile number">Copy number</button></div>'
         : '<div class="lead-contact-line"><span class="phone-missing">No mobile number recorded</span></div>';
       var actions='<div class="actions">'+(phone
-        ? '<a class="call" href="tel:+91'+esc(phone)+'">Call</a><a class="wa" href="https://wa.me/91'+esc(phone)+'?text='+wa+'" target="_blank" rel="noopener">WhatsApp</a>'
+        ? '<a class="call" href="tel:+91'+esc(phone)+'">Call</a><a class="wa" href="https://wa.me/91'+esc(phone)+'?text='+wa+'" target="_blank" rel="noopener" onclick="return gtag_report_conversion(this.href)">WhatsApp</a>'
         : '<span class="no-contact">Contact details unavailable</span>')+
         '<button class="delete-lead" type="button" data-delete aria-label="Delete lead '+name+'">Delete</button></div>';
       return '<article class="enquiry enquiry-'+esc(statusValue)+'" data-id="'+esc(x.id)+'">'+

@@ -39,7 +39,7 @@ def one_project():
     return {
         '@type': 'ApartmentComplex', '@id': ONE_ID, 'name': 'Prestige One', 'url': C.SITE + '/projects/prestige-one/',
         'description': 'Residential project at Godrej Hill, Khadakpada, Kalyan West offering only 3 BHK and 5 BHK (Jodi) homes. Layouts and pricing shared on request.',
-        'image': C.SITE + '/img/Prestige%20One%20Tower%20in%20Daylight.png', 'address': ONE_ADDRESS,
+        'image': C.SITE + '/img/prestige-one/tower-day-1011.webp', 'address': ONE_ADDRESS,
         'geo': {'@type': 'GeoCoordinates', 'latitude': 19.262936, 'longitude': 73.1425496}, 'hasMap': C.MAPS_URL,
         'containedInPlace': {'@type': 'Place', 'name': 'Khadakpada, Kalyan West, Maharashtra'},
         'amenityFeature': _amen(), 'telephone': C.PHONE_TEL,

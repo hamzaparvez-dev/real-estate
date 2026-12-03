@@ -11,13 +11,21 @@
 </script>
 <script>
 function gtag_report_conversion(url) {
-  var callback = function () {
+  if (window.__peWaConv) return false;
+  window.__peWaConv = 1;
+  var sent = false;
+  function go() {
+    if (sent) return;
+    sent = true;
     if (typeof(url) != 'undefined') { window.location = url; }
-  };
-  gtag('event', 'conversion', {
-      'send_to': 'AW-18591260232/8aqkCMzHxsMdEMi8gKFF',
-      'event_callback': callback
-  });
+  }
+  try {
+    gtag('event', 'conversion', {
+        'send_to': 'AW-18591260232/8aqkCMzHxsMdEMi8gKFF',
+        'event_callback': go
+    });
+  } catch (e) { go(); }
+  setTimeout(go, 1000);
   return false;
 }
 </script>

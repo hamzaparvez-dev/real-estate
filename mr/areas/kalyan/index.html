@@ -11,13 +11,21 @@
 </script>
 <script>
 function gtag_report_conversion(url) {
-  var callback = function () {
+  if (window.__peWaConv) return false;
+  window.__peWaConv = 1;
+  var sent = false;
+  function go() {
+    if (sent) return;
+    sent = true;
     if (typeof(url) != 'undefined') { window.location = url; }
-  };
-  gtag('event', 'conversion', {
-      'send_to': 'AW-18591260232/8aqkCMzHxsMdEMi8gKFF',
-      'event_callback': callback
-  });
+  }
+  try {
+    gtag('event', 'conversion', {
+        'send_to': 'AW-18591260232/8aqkCMzHxsMdEMi8gKFF',
+        'event_callback': go
+    });
+  } catch (e) { go(); }
+  setTimeout(go, 1000);
   return false;
 }
 </script>
@@ -52,7 +60,7 @@ else window.addEventListener("load",function(){setTimeout(load,1200);});
 <a class="skip" href="#main">मजकुराकडे जा</a><div id="prog"></div>
 <nav id="nav" class="home-hero-nav" aria-label="मुख्य मेनू"><button class="nav-ham" id="navHam" type="button" aria-label="मेनू उघडा" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button><a class="nav-logo home-wordmark" href="/mr/" aria-label="Prestige Projects"><img class="home-logo-dark" src="/img/logo-on-dark.webp" width="248" height="83" alt="Prestige Projects" decoding="async" fetchpriority="high"><img class="home-logo-light" src="/img/logo.webp" width="248" height="83" alt="" aria-hidden="true" decoding="async"></a><div class="nav-r nav-r-home-fallback" hidden aria-hidden="true"><div class="lang" role="group" aria-label="भाषा"><a href="/areas/kalyan/" hreflang="en" lang="en" aria-label="English">EN</a><a href="/hi/areas/kalyan/" hreflang="hi" lang="hi" aria-label="हिन्दी">हिं</a><a href="/mr/areas/kalyan/" hreflang="mr" lang="mr" aria-label="मराठी" aria-current="true">मरा</a></div></div></nav>
 <div class="mnav" id="mnav" hidden aria-hidden="true"></div>
-<main id="main"><section id="home" class="hero hero-video-hero site-video-hero" aria-label="सूर्योदयाच्या वेळी किल्ला, इमारती आणि लोकल ट्रेनसह कल्याणचे चित्र"><video class="hero-video" id="heroVideo" src="/video/Prestige_Sales_Hero_Video_1080p.mp4" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" aria-hidden="true" tabindex="-1"></video><div class="hero-video-shade" aria-hidden="true"></div></section>
+<main id="main"><section id="home" class="hero hero-video-hero site-video-hero" aria-label="सूर्योदयाच्या वेळी किल्ला, इमारती आणि लोकल ट्रेनसह कल्याणचे चित्र"><img class="hero-poster" src="/img/hero-day-800.webp" srcset="/img/hero-day-800.webp 800w, /img/hero-day-1400.webp 1400w" sizes="100vw" width="1600" height="900" alt="" decoding="async"><video class="hero-video" id="heroVideo" data-src="/video/Prestige_Sales_Hero_Video_1080p.mp4" muted loop playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" aria-hidden="true" tabindex="-1"></video><div class="hero-video-shade" aria-hidden="true"></div></section>
 <section class="sec"><div class="in two-col"><div><div class="eye"><span class="eye-line"></span><span class="eye-txt">कल्याण बद्दल</span></div><h1 class="dh"><em>कल्याण</em> मध्ये खरेदी करा आणि भाड्याने घ्या</h1><div class="prose" style="margin-top:28px"><p>कल्याण हे मध्य रेल्वेवरील सर्वात गजबजलेल्या जंक्शनांपैकी एक आहे, जिथे मुंबई, पुणे आणि नाशिककडे जाणारे मार्ग एकत्र येतात. ही जोडणी आणि ठाणे किंवा मुंबईपेक्षा साधारणपणे कमी किमती, यामुळेच अनेक कुटुंबे आणि पहिल्यांदा घर घेणारे आधी कल्याणकडे पाहतात.</p><p>आमचे कार्यालय खडकपाडा येथे आहे, त्यामुळे साइट भेटी लवकर होतात. ब्रोशरमध्ये न दिसणाऱ्या गोष्टी आम्ही तुमच्यासोबत तपासतो: पावसाळ्यातील पाणी साचणे, सोसायटीची कागदपत्रे, पोहोच रस्ते आणि बिल्डरचा RERA रेकॉर्ड.</p></div></div><aside class="facts"><h3>एका नजरेत</h3><dl><div><dt>जिल्हा</dt><dd>ठाणे</dd></div><div><dt>रेल्वे</dt><dd>मध्य रेल्वेवर कल्याण जंक्शन, कसारा आणि कर्जतकडे मार्ग</dd></div><div><dt>रस्ते</dt><dd>कल्याण–शीळ रस्ता, कल्याण–मुरबाड रस्ता, कल्याण–भिवंडी रस्ता</dd></div><div><dt>आगामी</dt><dd>मेट्रो मार्ग 5 (ठाणे–भिवंडी–कल्याण) चे काम सुरू आहे; तळोजाकडे मेट्रो 12 प्रस्तावित आहे</dd></div></dl></aside></div></section>
 <section class="sec" id="hoods" style="background:#fff"><div class="in"><div class="eye"><span class="eye-line"></span><span class="eye-txt">परिसर</span></div><h2 class="dh"><em>कल्याण</em> चे परिसर</h2><div class="hoods"><div class="hood"><h3>खडकपाडा आणि गोदरेज हिल</h3><p>कल्याण पश्चिमेत, खाडी आणि आमच्या कार्यालयाजवळ. नवीन इमारती आणि प्रस्थापित सोसायट्यांचा मेळ.</p></div><div class="hood"><h3>आधारवाडी आणि वायले नगर</h3><p>स्टेशन, शाळा आणि बाजाराजवळील दाट आणि सुविधायुक्त कल्याण पश्चिमेकडील वस्त्या.</p></div><div class="hood"><h3>कल्याण पूर्व</h3><p>तिसगाव, कटेमानिवली आणि आसपासचे भाग, जिथे स्थानिक बाजार आहेत आणि नवीन प्रकल्प सतत येत असतात.</p></div><div class="hood"><h3>टिटवाळा आणि शहाड</h3><p>कल्याणच्या दोन्ही बाजूंची स्थानके: सुरुवातीची किंमत कमी, पण प्रवास लांब.</p></div></div></div></section>
 <section class="sec dark-bg"><div class="in"><div class="eye"><span class="eye-line"></span><span class="eye-txt">कल्याण का?</span></div><h2 class="dh light"><em>कल्याण</em> आकर्षक का आहे</h2><div class="why"><div><h3>जोडणी</h3><p>जलद-धीम्या लोकल, लांब पल्ल्याच्या गाड्या आणि कल्याण–शीळ व मुरबाड रस्ते, सगळे इथूनच सुरू होतात.</p></div><div><h3>किमतीचा फायदा</h3><p>इथला 2 BHK आणि ठाणे किंवा मुंबईतील तेवढ्याच आकाराचा 2 BHK यांची तुलना करा, बचत साधारणपणे मोठी असते.</p></div><div><h3>येणारे प्रकल्प</h3><p>या कॉरिडॉरमधील मेट्रो आणि रस्त्यांच्या प्रकल्पांमुळे खरेदीदार आणि गुंतवणूकदार कल्याणकडे लक्ष ठेवून आहेत.</p></div></div></div></section>
