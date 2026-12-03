@@ -2,38 +2,37 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Redirecting to WhatsApp…</title>
-  <!-- Google tag (gtag.js) — already added site-wide, keep this for safety if page is static -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prestige Projects — Kalyan West | Chat on WhatsApp</title>
+  <meta name="description" content="Luxurious apartments in Kalyan West by Prestige Projects. Arrange a site visit and get current availability on WhatsApp.">
+  <!-- Google tag (gtag.js) — site-wide tag AW-18591260232 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18591260232"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){ dataLayer.push(arguments); }
     gtag('js', new Date());
     gtag('config', 'AW-18591260232');
-  </script>
-  <script>
-    var waUrl = "https://wa.me/919689557788?text=Hello%20Prestige%20Projects%2C%20I%20would%20like%20to%20arrange%20a%20site%20visit%20and%20receive%20current%20availability%20in%20Kalyan%20West.";
-    var redirected = false;
-    function goWhatsApp() {
-      if (redirected) return;
-      redirected = true;
-      window.location.href = waUrl;
+    function gtag_report_conversion(url) {
+      var callback = function () { if (typeof url !== 'undefined') window.open(url, '_blank', 'noopener'); };
+      gtag('event', 'conversion', { 'send_to': 'AW-18591260232/8aqkCMzHxsMdEMi8gKFF', 'event_callback': callback });
+      return false;
     }
-    // Fire Google Ads conversion then redirect
-    try {
-      gtag('event', 'conversion', {
-        'send_to': 'AW-18591260232/8aqkCMzHxsMdEMi8gKFF',
-        'event_callback': goWhatsApp
-      });
-    } catch (e) {
-      goWhatsApp();
-    }
-    // Fallback in case Ads tag is blocked
-    setTimeout(goWhatsApp, 1500);
   </script>
-  <meta http-equiv="refresh" content="2;url=https://wa.me/919689557788?text=Hello%20Prestige%20Projects%2C%20I%20would%20like%20to%20arrange%20a%20site%20visit%20and%20receive%20current%20availability%20in%20Kalyan%20West.">
+  <style>
+    body { font-family: system-ui, -apple-system, Arial, sans-serif; margin: 0; background: #f8f7f5; color: #1c1b1a; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 48px 20px; text-align: center; }
+    h1 { font-size: 28px; margin: 12px 0; }
+    p { line-height: 1.6; color: #444; }
+    .btn { display: inline-block; margin-top: 24px; padding: 16px 32px; background: #25D366; color: #fff; text-decoration: none; border-radius: 8px; font-weight: 700; font-size: 18px; }
+    .alt { margin-top: 16px; }
+  </style>
 </head>
 <body>
-  <p>Opening WhatsApp… If you are not redirected, <a href="https://wa.me/919689557788?text=Hello%20Prestige%20Projects%2C%20I%20would%20like%20to%20arrange%20a%20site%20visit%20and%20receive%20current%20availability%20in%20Kalyan%20West.">click here</a>.</p>
+  <div class="wrap">
+    <h1>Prestige Projects — Kalyan West</h1>
+    <p>Luxurious apartments in Kalyan West. Arrange a site visit and receive current availability in Kalyan West on WhatsApp.</p>
+    <a class="btn" href="https://wa.me/919689557788?text=Hello%20Prestige%20Projects%2C%20I%20would%20like%20to%20arrange%20a%20site%20visit%20and%20receive%20current%20availability%20in%20Kalyan%20West." target="_blank" rel="noopener" onclick="return gtag_report_conversion(this.href)">Chat on WhatsApp</a>
+    <p class="alt"><a href="https://www.prestigeenterprises.in/">← Back to Prestige Projects website</a></p>
+  </div>
 </body>
 </html>

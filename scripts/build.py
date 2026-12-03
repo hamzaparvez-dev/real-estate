@@ -879,7 +879,7 @@ def build_vercel():
 
 
 def build_go_whatsapp():
-    """Static /go/whatsapp page. Copied verbatim so the Ads tag and wa.me number are not rewritten."""
+    """Static /go/whatsapp landing page. Copied as-is so the builder does not add a second click handler."""
     src = os.path.join(HERE, 'go-whatsapp.html')
     with open(src, 'r', encoding='utf-8') as f:
         html = f.read()
