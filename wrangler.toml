@@ -1,0 +1,9 @@
+name = "prestige-enterprises"
+compatibility_date = "2025-11-01"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = "."
+
+[vars]
+# Non-secret flags. Secrets (Upstash, AUTH_SECRET, ADMIN_*) are set via
+# `wrangler pages secret put` / the Cloudflare dashboard — never commit them.
+CF_PAGES = "1"

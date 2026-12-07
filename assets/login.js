@@ -71,7 +71,7 @@
       var r = await fetch('/api/auth', { credentials:'same-origin', cache:'no-store' });
       var b = await r.json().catch(function () { return {}; });
       if (r.ok && b.authenticated) { showDashboard(); await load(); }
-      else if (r.status === 503) showLogin('Dashboard setup is incomplete. Configure the required Vercel environment variables.');
+      else if (r.status === 503) showLogin('Dashboard setup is incomplete. Configure the required Cloudflare Pages environment variables.');
       else showLogin('');
     } catch (_) { showLogin('Could not connect to the dashboard. Check your internet connection.'); }
   }

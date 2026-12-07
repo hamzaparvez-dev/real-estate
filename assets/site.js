@@ -97,7 +97,7 @@
   window.addEventListener('resize', function () { scrollMax = 0; }, { passive: true });
   onScroll();
 
-  /* Home hero background video (Vercel Blob) — autoplay + seamless loop */
+  /* Home hero background video — autoplay + seamless loop */
   if (isHomeVideoPlayback) {
     var heroVideo = $('#heroVideo') || $('.hero-video');
     var heroSection = $('#home') || $('.site-video-hero') || $('.hero-video-hero');

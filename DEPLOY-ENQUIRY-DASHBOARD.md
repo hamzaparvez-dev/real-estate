@@ -1,17 +1,26 @@
 # Private enquiry CRM deployment
 
-The private dashboard is at `/login/`. Enquiries and follow-up metadata are stored server-side in Upstash Redis by Vercel functions.
+The private dashboard is at `/login/`. Enquiries and follow-up metadata are stored server-side in Upstash Redis by Cloudflare Pages Functions (`functions/api/*`).
 
-## Required Vercel environment variables
+## Required Cloudflare Pages secrets
 
-Create an Upstash Redis database, then add these under **Vercel → Project → Settings → Environment Variables** for Production:
+Create an Upstash Redis database, then add these under **Cloudflare → Workers & Pages → prestige-enterprises → Settings → Environment variables** (Production), or with Wrangler:
+
+```bash
+npx wrangler pages secret put UPSTASH_REDIS_REST_URL --project-name=prestige-enterprises
+npx wrangler pages secret put UPSTASH_REDIS_REST_TOKEN --project-name=prestige-enterprises
+npx wrangler pages secret put ADMIN_PASSWORD_HASH --project-name=prestige-enterprises
+# or, for a simpler bootstrap password instead of the scrypt hash:
+# npx wrangler pages secret put ADMIN_PASSWORD --project-name=prestige-enterprises
+npx wrangler pages secret put AUTH_SECRET --project-name=prestige-enterprises
+```
 
 - `UPSTASH_REDIS_REST_URL` — HTTPS REST endpoint from the Upstash database Connect panel.
 - `UPSTASH_REDIS_REST_TOKEN` — Standard REST token with write access.
-- `ADMIN_PASSWORD_HASH` — scrypt hash supplied to the site owner.
-- `AUTH_SECRET` — random session-signing secret supplied to the site owner.
+- `ADMIN_PASSWORD_HASH` — scrypt hash supplied to the site owner (or use `ADMIN_PASSWORD` plain).
+- `AUTH_SECRET` — random session-signing secret (at least 32 characters).
 
-Never commit these secrets to GitHub. Redeploy Vercel after adding them.
+Never commit these secrets to GitHub. Redeploy Pages after adding them (a new production deployment picks up secrets).
 
 ## CRM features
 
@@ -31,7 +40,7 @@ Cookies are not used to infer names, phone numbers or email addresses. The dashb
 
 ## First production test
 
-1. Add all four environment variables and redeploy.
+1. Add all required secrets and redeploy.
 2. Open `/login/` and authenticate with the password supplied to the site owner.
 3. Submit a test enquiry without marketing consent; confirm **Enquiry only**.
 4. Submit another with marketing consent checked; confirm **Marketing opted in**.
@@ -39,4 +48,4 @@ Cookies are not used to infer names, phone numbers or email addresses. The dashb
 6. Export opted-in leads; verify only the second test appears.
 7. Sign out and verify the dashboard returns to login.
 
-Treat enquiry details as personal data. Restrict Vercel and Upstash access, define a retention period, honour opt-out requests, and delete records when no longer needed. Rotating `AUTH_SECRET` invalidates existing sessions.
+Treat enquiry details as personal data. Restrict Cloudflare and Upstash access, define a retention period, honour opt-out requests, and delete records when no longer needed. Rotating `AUTH_SECRET` invalidates existing sessions.

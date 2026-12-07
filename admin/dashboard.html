@@ -338,7 +338,7 @@ items=Array.isArray(b.items)?b.items:[];total=Number(b.total||0);setCounts(b.cou
 }catch(e){apiErr.textContent=e.message||'Unable to load enquiries.'}finally{busy=false;$('#refresh').disabled=false;list.setAttribute('aria-busy','false');render()}
 }
 async function session(){try{var r=await fetch('/api/auth',{credentials:'same-origin',cache:'no-store'}),b=await r.json().catch(function(){return{}});
-if(r.ok&&b.authenticated){showDash();await load(0)}else if(r.status===503)showLogin('Dashboard setup is incomplete. Configure the required Vercel environment variables.');else showLogin('')
+if(r.ok&&b.authenticated){showDash();await load(0)}else if(r.status===503)showLogin('Dashboard setup is incomplete. Configure the required Cloudflare Pages environment variables.');else showLogin('')
 }catch(e){showLogin('Could not connect to the dashboard. Check your internet connection.')}}
 form.addEventListener('submit',async function(e){e.preventDefault();err.textContent='';var btn=form.querySelector('button'),password=$('#password').value;if(!password){err.textContent='Enter the dashboard password.';return}btn.disabled=true;btn.textContent='SIGNING IN…';
 try{var r=await fetch('/api/auth',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:password})}),b=await r.json().catch(function(){return{}});if(!r.ok)throw Error(b.error||'Sign-in failed.');form.reset();showDash();await load(0)}

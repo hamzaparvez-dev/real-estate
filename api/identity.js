@@ -19,13 +19,13 @@ function clientIp(req) {
   return IPV4.test(f) ? f : '';
 }
 
-/* Vercel supplies geo in headers at no cost; only ASN/org needs a lookup. */
+/* Cloudflare (and legacy Vercel) geo headers; only ASN/org needs a lookup. */
 function geoHeaders(req) {
   const dec = (v) => (v ? decodeURIComponent(String(v)).slice(0, 120) : null);
   return {
-    city: dec(req.headers['x-vercel-ip-city']),
-    region: dec(req.headers['x-vercel-ip-country-region']),
-    country: dec(req.headers['x-vercel-ip-country'])
+    city: dec(req.headers['cf-ipcity'] || req.headers['x-vercel-ip-city']),
+    region: dec(req.headers['cf-region'] || req.headers['x-vercel-ip-country-region']),
+    country: dec(req.headers['cf-ipcountry'] || req.headers['x-vercel-ip-country'])
   };
 }
 

@@ -1,0 +1,12 @@
+video/*.original.mp4
+scripts/
+lib/
+api/
+functions/
+.git/
+.github/
+node_modules/
+*.md
+wrangler.toml
+package.json
+package-lock.json
