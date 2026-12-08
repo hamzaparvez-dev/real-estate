@@ -74,7 +74,7 @@ function safeInt(value, fallback, min, max) {
 
 module.exports = async function handler(req, res) {
   const config = getConfig();
-  if (!config) return sendJson(res, 503, { error: 'Dashboard setup is incomplete. Configure the Vercel environment variables.' });
+  if (!config) return sendJson(res, 503, { error: 'Dashboard setup is incomplete. Configure the Cloudflare Pages environment variables.' });
 
   if (req.method === 'POST') {
     if (!sameOrigin(req)) return sendJson(res, 403, { error: 'Request origin could not be verified.' });

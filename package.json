@@ -1,0 +1,12 @@
+{
+  "name": "prestige-enterprises",
+  "private": true,
+  "description": "Prestige Projects static site + Cloudflare Pages Functions",
+  "scripts": {
+    "build": "python3 scripts/build.py",
+    "deploy": "python3 scripts/deploy_cloudflare.py"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
