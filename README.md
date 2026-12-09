@@ -16,7 +16,7 @@ Never edit the generated `index.html` files by hand: they are overwritten. Edit 
 | Blog guides | `scripts/posts_en.py`, `posts_hi.py`, `posts_mr.py` |
 | Design / behaviour | `assets/site.css`, `assets/site.js` |
 | Images | `img/` (replace any file with a real photo, same file name) |
-| API (enquiry CRM / analytics) | `api/` + `functions/` (Cloudflare Pages Functions) |
+| API (enquiry CRM / analytics) | `api/` + `functions/` (Cloudflare Pages Functions + KV) |
 
 The build refuses to run if Hindi/Marathi don't match the English structure (same cities, same number of sections, FAQs, etc.).
 
