@@ -31,7 +31,17 @@ function geoHeaders(req) {
 
 async function enrich(config, ip) {
   if (privateIp(ip)) return {};
-  const hit = await command(config, ['GET', GEO + ip]);
+  // Prefer Cache API over KV so visitor geo does not burn the free daily KV write quota.
+  try {
+    const cacheReq = new Request('https://prestige-geo.internal/' + encodeURIComponent(ip));
+    const cached = await caches.default.match(cacheReq);
+    if (cached) {
+      try { return JSON.parse(await cached.text()); } catch (_) {}
+    }
+  } catch (_) {}
+
+  let hit = null;
+  try { hit = await command(config, ['GET', GEO + ip]); } catch (_) {}
   if (hit) { try { return JSON.parse(hit); } catch (_) {} }
   const out = {};
   try {
@@ -51,7 +61,15 @@ async function enrich(config, ip) {
       if (j && !j.error) { out.org = j.org ? String(j.org).slice(0, 120) : null; out.asn = j.asn || null; }
     } catch (_) {}
   }
-  await command(config, ['SET', GEO + ip, JSON.stringify(out), 'EX', '604800']);
+  try {
+    await caches.default.put(
+      new Request('https://prestige-geo.internal/' + encodeURIComponent(ip)),
+      new Response(JSON.stringify(out), {
+        headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=604800' },
+      })
+    );
+  } catch (_) {}
+  try { await command(config, ['SET', GEO + ip, JSON.stringify(out), 'EX', '604800']); } catch (_) {}
   return out;
 }
 
@@ -162,9 +180,14 @@ export default async function handler(req, res) {
         if (n && v.length > 1) rec.fields[n] = v;
       });
 
-      await command(config, ['HSET', VIS, existing, JSON.stringify(rec)]);
-      await command(config, ['ZADD', RECENT, String(Date.now()), existing]);
-      await command(config, ['ZREMRANGEBYRANK', RECENT, '0', '-5001']);
+      try {
+        await command(config, ['HSET', VIS, existing, JSON.stringify(rec)]);
+        await command(config, ['ZADD', RECENT, String(Date.now()), existing]);
+        await command(config, ['ZREMRANGEBYRANK', RECENT, '0', '-5001']);
+      } catch (e) {
+        // Best-effort analytics: ignore free-tier KV write quota exhaustion.
+        if (!String((e && e.message) || e).includes('limit exceeded')) throw e;
+      }
       return sendJson(res, 202, { ok: true, vid: existing });
     } catch (e) {
       return sendJson(res, 503, { error: 'Could not record visitor.' });

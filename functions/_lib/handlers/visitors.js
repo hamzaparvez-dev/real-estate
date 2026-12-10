@@ -128,16 +128,21 @@ export default async function handler(req, res) {
         visitedAt: new Date().toISOString(),
       };
 
-      await command(config, [
-        'EVAL',
-        SAVE_SCRIPT,
-        2,
-        DATA_KEY,
-        INDEX_KEY,
-        eventId,
-        JSON.stringify(record),
-        String(Date.now()),
-      ]);
+      try {
+        await command(config, [
+          'EVAL',
+          SAVE_SCRIPT,
+          2,
+          DATA_KEY,
+          INDEX_KEY,
+          eventId,
+          JSON.stringify(record),
+          String(Date.now()),
+        ]);
+      } catch (e) {
+        // Best-effort analytics: ignore free-tier KV write quota exhaustion.
+        if (!String((e && e.message) || e).includes('limit exceeded')) throw e;
+      }
       return sendJson(res, 202, { ok: true });
     } catch (e) {
       return sendJson(res, 503, { error: 'Visitor analytics could not be saved.' });
