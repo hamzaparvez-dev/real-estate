@@ -45,7 +45,9 @@ export default async function handler(req, res) {
     if (password.length > 256 || !verifyPassword(password, c)) {
       return sendJson(res, 401, { error: 'Incorrect password.' });
     }
-    await command(c, ['DEL', 'prestige:rate:login:' + clientHash(req, c.authSecret)]);
+    try {
+      await command(c, ['DEL', 'prestige:rate:login:' + clientHash(req, c.authSecret)]);
+    } catch (_) {}
     res.setHeader('Set-Cookie', setCookie(req, c.authSecret));
     return sendJson(res, 200, { ok: true });
   } catch (e) {

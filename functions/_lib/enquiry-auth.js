@@ -265,15 +265,29 @@ async function evalDelete(kv, dataKey, indexKey, id) {
   return removed;
 }
 
-async function evalRateLimit(kv, key, windowSeconds) {
-  const n = Number((await kv.get('s:' + key)) || 0) + 1;
-  const ttl = Number(windowSeconds) || 60;
-  if (n === 1) await kv.put('s:' + key, String(n), { expirationTtl: Math.max(60, ttl) });
-  else {
-    // Keep existing TTL by rewriting without shortening when possible.
-    await kv.put('s:' + key, String(n), { expirationTtl: Math.max(60, ttl) });
-  }
+async function cacheRateLimit(key, windowSeconds) {
+  // Use Cache API so login/rate-limits do not consume the free KV daily write quota.
+  const cache = caches.default;
+  const req = new Request('https://prestige-rate.internal/' + encodeURIComponent(key));
+  const hit = await cache.match(req);
+  const n = (hit ? Number(await hit.text()) || 0 : 0) + 1;
+  const ttl = Math.max(60, Number(windowSeconds) || 60);
+  await cache.put(
+    req,
+    new Response(String(n), {
+      headers: {
+        'Content-Type': 'text/plain',
+        'Cache-Control': 'public, max-age=' + ttl,
+      },
+    })
+  );
   return n;
+}
+
+async function cacheRateClear(key) {
+  try {
+    await caches.default.delete(new Request('https://prestige-rate.internal/' + encodeURIComponent(key)));
+  } catch (_) {}
 }
 
 async function kvCommand(kv, cmd) {
@@ -301,7 +315,7 @@ async function kvCommand(kv, cmd) {
       return evalDelete(kv, keys[0], keys[1], args[0]);
     }
     if (script.includes('INCR') && script.includes('EXPIRE')) {
-      return evalRateLimit(kv, keys[0], args[0]);
+      return cacheRateLimit(keys[0], args[0]);
     }
     throw new Error('Unsupported EVAL script');
   }
@@ -310,17 +324,30 @@ async function kvCommand(kv, cmd) {
   if (op === 'SET') {
     const key = 's:' + cmd[1];
     const value = String(cmd[2] ?? '');
-    if (String(cmd[3] || '').toUpperCase() === 'EX') {
-      await kv.put(key, value, { expirationTtl: Math.max(60, Number(cmd[4]) || 60) });
-    } else {
-      await kv.put(key, value);
+    try {
+      if (String(cmd[3] || '').toUpperCase() === 'EX') {
+        await kv.put(key, value, { expirationTtl: Math.max(60, Number(cmd[4]) || 60) });
+      } else {
+        await kv.put(key, value);
+      }
+    } catch (e) {
+      // Geo/cache writes are best-effort; never break auth/CRM on KV daily limits.
+      if (String(e && e.message || e).includes('limit exceeded')) return 'OK';
+      throw e;
     }
     return 'OK';
   }
   if (op === 'DEL') {
-    await kv.delete('s:' + cmd[1]);
-    await kv.delete('h:' + cmd[1]);
-    await kv.delete('z:' + cmd[1]);
+    const key = String(cmd[1] || '');
+    if (key.startsWith('prestige:rate:')) {
+      await cacheRateClear(key);
+      return 1;
+    }
+    try {
+      await kv.delete('s:' + key);
+      await kv.delete('h:' + key);
+      await kv.delete('z:' + key);
+    } catch (_) {}
     return 1;
   }
   if (op === 'HGET') return hashGetField(kv, cmd[1], cmd[2]);
@@ -415,8 +442,11 @@ function clientHash(req, secret) {
 
 async function rateLimit(config, req, scope, max, windowSeconds) {
   const key = 'prestige:rate:' + scope + ':' + clientHash(req, config.authSecret);
-  if (config.kv) {
-    return Number(await evalRateLimit(config.kv, key, windowSeconds)) <= max;
+  // Always prefer Cache API on Cloudflare so auth keeps working when KV write quota is exhausted.
+  try {
+    return Number(await cacheRateLimit(key, windowSeconds)) <= max;
+  } catch (_) {
+    if (config.kv) return true;
   }
   const script =
     "local n=redis.call('INCR',KEYS[1]); if n==1 then redis.call('EXPIRE',KEYS[1],ARGV[1]); end; return n";
