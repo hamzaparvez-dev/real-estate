@@ -1,10 +1,10 @@
 /**
  * Adapt existing Node-style (req, res) handlers to Cloudflare Pages Functions.
  */
+import { setRuntimeEnv } from './enquiry-auth.js';
+
 export async function runNodeHandler(handler, request, env) {
-  for (const [key, value] of Object.entries(env || {})) {
-    if (typeof value === 'string') process.env[key] = value;
-  }
+  setRuntimeEnv(env || {});
 
   const url = new URL(request.url);
   const headerObj = {};

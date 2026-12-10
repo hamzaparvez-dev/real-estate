@@ -4,6 +4,11 @@ compatibility_flags = ["nodejs_compat"]
 pages_build_output_dir = "."
 
 [vars]
-# Non-secret flags. Secrets (Upstash, AUTH_SECRET, ADMIN_*) are set via
+# Non-secret flags. Secrets (AUTH_SECRET, ADMIN_*) are set via
 # `wrangler pages secret put` / the Cloudflare dashboard — never commit them.
 CF_PAGES = "1"
+
+# Enquiry CRM + visitor analytics storage (Cloudflare KV)
+[[kv_namespaces]]
+binding = "PRESTIGE_KV"
+id = "731c51c789934194a0fc75ff2b1815e4"
